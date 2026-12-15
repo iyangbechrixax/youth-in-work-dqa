@@ -165,8 +165,7 @@ def main():
         registers = {name: load(args.input_dir / f"{name}.csv", fields) for name, fields in SCHEMAS.items()}
         export(registers, review(registers), args.output)
     except (OSError, ValueError) as error:
-        parser.exit(2, f"{error}
-")
+        parser.exit(2, f"{error}\n")
     print(f"Wrote {args.output}")
 
 
