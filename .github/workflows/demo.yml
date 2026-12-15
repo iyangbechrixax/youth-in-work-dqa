@@ -1,0 +1,24 @@
+name: Youth in Work DQA demo
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: python dqa.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: youth-in-work-dqa-demo
+          path: output/Youth_in_Work_DQA_Demo.xlsx
+          if-no-files-found: error
